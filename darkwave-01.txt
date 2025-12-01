@@ -1,0 +1,38 @@
+/*
+Darkwave (synth-only) ~4 minutes for a full pass.
+Paste into https://strudel.cc/
+*/
+
+setcps(100/60/4) // ~100 BPM with 4 beats per cycle
+
+stack(
+  // 1) Noir pad bed (slow, dark)
+  note("g3 ~ d3 ~ f3 ~ d3 ~")
+    .sound("sine")
+    .slow(2)            // 2 bars per pattern step
+    .sustain(2.4)
+    .gain(0.55)
+    .lpf(1500)
+    .room(0.7).size(0.8),
+
+  // 2) Sub bass drone in G minor
+  note("<g1 g1 f1 g1> <g1 ~ f1 ~>")
+    .sound("sine")
+    .gain(0.65)
+    .sustain(0.95)
+    .lpf(520),
+
+  // 3) Arp shimmer (adds motion)
+  note("<g4 d4 f4 g4> <g4 f4 d4 a#3>")
+    .sound("sine")
+    .fast(2)            // 8ths
+    .gain(0.25)
+    .lpf(1800)
+    .room(0.65).size(0.8),
+
+  // 4) High noise-wash “hat” substitute (synth)
+  note("g6(7,8)")
+    .sound("sine")
+    .gain(0.12)
+    .hpf(4000)
+)
